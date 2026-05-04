@@ -1,0 +1,28 @@
+{
+  "_comment": "Roster of test users for the Communication Portal. Credentials live in .env, only usernames here.",
+  "provider": {
+    "username": "natasha",
+    "portal": "provider",
+    "displayName": "Natasha",
+    "role": "Provider"
+  },
+  "staff": {
+    "username": "sandhya",
+    "portal": "provider",
+    "displayName": "Sandhya",
+    "role": "Staff"
+  },
+  "patient": {
+    "username": "emilywright",
+    "portal": "patient",
+    "displayName": "Emily Wright",
+    "role": "Patient"
+  },
+  "caregiver": {
+    "username": "alfiecaregiver",
+    "portal": "patient",
+    "displayName": "Alfie Caregiver",
+    "role": "Caregiver",
+    "linkedPatient": "emilywright"
+  }
+}

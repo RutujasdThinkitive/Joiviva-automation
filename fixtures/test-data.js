@@ -37,11 +37,43 @@ class TestDataFactory {
     };
   }
 
-  /** Provider Portal credentials */
+  /** Provider Portal credentials (default: natasha) */
   static get providerCredentials() {
     return {
-      username: process.env.PROVIDER_USERNAME || 'testnewprovider',
+      username: process.env.PROVIDER_USERNAME || 'natasha',
       password: process.env.PROVIDER_PASSWORD || 'Pass@123',
+    };
+  }
+
+  /** Staff credentials — provider portal (Communication Portal scope) */
+  static get staffCredentials() {
+    return {
+      username: process.env.STAFF_USERNAME || 'sandhya',
+      password: process.env.STAFF_PASSWORD || 'Pass@123',
+    };
+  }
+
+  /** Patient credentials — patient portal (default: emilywright) */
+  static get patientCredentials() {
+    return {
+      username: process.env.PATIENT_USERNAME || 'emilywright',
+      password: process.env.PATIENT_PASSWORD || 'Pass@123',
+    };
+  }
+
+  /** Caregiver credentials — patient portal (Communication Portal scope) */
+  static get caregiverCredentials() {
+    return {
+      username: process.env.CAREGIVER_USERNAME || 'alfiecaregiver',
+      password: process.env.CAREGIVER_PASSWORD || 'Pass@123',
+    };
+  }
+
+  /** Portal base URLs */
+  static get portalUrls() {
+    return {
+      provider: process.env.PROVIDER_BASE_URL || 'https://portal.qa.joiviva.org',
+      patient: process.env.PATIENT_BASE_URL || 'https://patient.qa.joiviva.org',
     };
   }
 

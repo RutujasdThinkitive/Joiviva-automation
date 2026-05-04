@@ -2,7 +2,10 @@ const { BasePage } = require('./BasePage');
 
 /**
  * LoginPage - Joiviva Keycloak SSO login page.
- * portal.qa.joiviva.org redirects to auth.qa.joiviva.org (Keycloak) for authentication.
+ *
+ * Provider portal: provider.qa.joiviva.org (provider, staff)
+ * Patient portal:  patient.qa.joiviva.org  (patient, caregiver)
+ * Both redirect to Keycloak for authentication.
  */
 class LoginPage extends BasePage {
   constructor(page) {
@@ -18,9 +21,34 @@ class LoginPage extends BasePage {
     this.errorMessage = page.locator('.alert, .kc-feedback-text, [role="alert"], .alert-error, .pf-m-danger, #input-error').first();
   }
 
+  /**
+   * Navigate to the default (provider) portal login page.
+   * For patient portal, use gotoPatientPortal().
+   */
   async goto() {
-    await this.page.goto(process.env.BASE_URL || 'https://portal.qa.joiviva.org');
+    const url = process.env.PROVIDER_BASE_URL || process.env.BASE_URL || 'https://portal.qa.joiviva.org';
+    await this.page.goto(url);
     // Wait for Keycloak redirect
+    await this.page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    await this.page.waitForTimeout(3000);
+  }
+
+  /**
+   * Navigate to the provider portal login page.
+   */
+  async gotoProviderPortal() {
+    const url = process.env.PROVIDER_BASE_URL || 'https://portal.qa.joiviva.org';
+    await this.page.goto(url);
+    await this.page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    await this.page.waitForTimeout(3000);
+  }
+
+  /**
+   * Navigate to the patient portal login page.
+   */
+  async gotoPatientPortal() {
+    const url = process.env.PATIENT_BASE_URL || 'https://patient.qa.joiviva.org';
+    await this.page.goto(url);
     await this.page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     await this.page.waitForTimeout(3000);
   }
@@ -42,10 +70,21 @@ class LoginPage extends BasePage {
   }
 
   async loginAsProvider() {
-    const username = process.env.PROVIDER_USERNAME || 'testnewprovider';
+    const username = process.env.PROVIDER_USERNAME || 'natasha';
     const password = process.env.PROVIDER_PASSWORD || 'Pass@123';
     await this.login(username, password);
     await this.page.waitForURL(/\/provider\//, { timeout: 30000 });
+  }
+
+  /**
+   * Login as Staff on the provider portal (Communication Portal scope).
+   * Default user: sandhya
+   */
+  async loginAsStaff() {
+    const username = process.env.STAFF_USERNAME || 'sandhya';
+    const password = process.env.STAFF_PASSWORD || 'Pass@123';
+    await this.login(username, password);
+    await this.page.waitForURL(/\/(provider|staff)\//, { timeout: 30000 });
   }
 
   async loginAsProvider2() {
@@ -63,10 +102,21 @@ class LoginPage extends BasePage {
   }
 
   async loginAsPatient() {
-    const username = process.env.PATIENT_USERNAME || 'chinu';
+    const username = process.env.PATIENT_USERNAME || 'emilywright';
     const password = process.env.PATIENT_PASSWORD || 'Pass@123';
     await this.login(username, password);
     await this.page.waitForURL(/\/patient\//, { timeout: 30000 });
+  }
+
+  /**
+   * Login as Caregiver on the patient portal (Communication Portal scope).
+   * Default user: alfiecaregiver
+   */
+  async loginAsCaregiver() {
+    const username = process.env.CAREGIVER_USERNAME || 'alfiecaregiver';
+    const password = process.env.CAREGIVER_PASSWORD || 'Pass@123';
+    await this.login(username, password);
+    await this.page.waitForURL(/\/(patient|caregiver)\//, { timeout: 30000 });
   }
 
   async getErrorText() {

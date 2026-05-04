@@ -1,0 +1,2 @@
+Sample attachment for Communication Portal automation tests.
+This file is uploaded by TC-INBOX-21 to verify the attach-file flow.

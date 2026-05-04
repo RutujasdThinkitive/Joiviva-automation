@@ -1,0 +1,48 @@
+{
+  "_comment": "Reusable message templates for Communication Portal tests. Subjects/bodies get a unique suffix at runtime via TestDataFactory.",
+  "templates": {
+    "simpleStaffToPatient": {
+      "messageType": "Message",
+      "priority": "Medium",
+      "subject": "Follow-up regarding your recent visit",
+      "body": "Hello, this is a follow-up message from your care team. Please respond at your convenience."
+    },
+    "urgentStaffToPatient": {
+      "messageType": "Message",
+      "priority": "Urgent",
+      "subject": "Urgent: action required",
+      "body": "Please contact the clinic at your earliest convenience regarding your recent results."
+    },
+    "patientToStaffQuery": {
+      "messageType": "Message",
+      "priority": "Medium",
+      "subject": "Question about my medication",
+      "body": "Hello, I have a question about the medication I was prescribed during my last visit."
+    },
+    "caregiverToStaff": {
+      "messageType": "Message",
+      "priority": "Medium",
+      "subject": "Update on patient — caregiver",
+      "body": "I am writing on behalf of my linked patient to provide an update."
+    },
+    "appointmentReminder": {
+      "messageType": "Message",
+      "priority": "Low",
+      "subject": "Appointment reminder",
+      "body": "Reminder of your upcoming appointment. Please confirm or reschedule if needed."
+    }
+  },
+  "validationCases": {
+    "subjectOver200Chars": {
+      "_note": "Use 'A'.repeat(210) at runtime — kept here as the contract"
+    },
+    "emptyBody": {
+      "subject": "Subject only",
+      "body": ""
+    },
+    "xssBody": {
+      "subject": "XSS test",
+      "body": "<script>alert('xss')</script><img onerror=alert(1) src=x>"
+    }
+  }
+}
