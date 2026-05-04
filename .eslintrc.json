@@ -1,0 +1,47 @@
+{
+  "root": true,
+  "env": {
+    "node": true,
+    "es2022": true,
+    "commonjs": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "script"
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:playwright/recommended",
+    "prettier"
+  ],
+  "plugins": ["playwright"],
+  "rules": {
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-console": "off",
+    "prefer-const": "warn",
+    "eqeqeq": ["error", "smart"],
+    "playwright/no-wait-for-timeout": "warn",
+    "playwright/no-conditional-in-test": "off",
+    "playwright/expect-expect": "warn",
+    "playwright/no-skipped-test": "off"
+  },
+  "overrides": [
+    {
+      "files": ["*.spec.js", "*.spec.ts"],
+      "rules": {
+        "playwright/no-focused-test": "error",
+        "playwright/missing-playwright-await": "error"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "node_modules/",
+    "test-results/",
+    "playwright-report/",
+    "blob-report/",
+    "reports/",
+    ".auth/",
+    "explorer/screenshots/",
+    "retest/screenshots/"
+  ]
+}
