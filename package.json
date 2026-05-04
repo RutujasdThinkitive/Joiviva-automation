@@ -14,6 +14,16 @@
     "test:regression:headed": "npx playwright test tests/regression/ --project=chromium-admin --project=chromium-provider --project=chromium-login --headed",
     "test:admin": "npx playwright test tests/**/admin-* --project=chromium-admin",
     "test:provider": "npx playwright test tests/**/provider-* --project=chromium-provider",
+    "test:staff": "npx playwright test tests/**/staff-* --project=chromium-staff",
+    "test:patient": "npx playwright test tests/**/patient-* --project=chromium-patient",
+    "test:caregiver": "npx playwright test tests/**/caregiver-* --project=chromium-caregiver",
+    "test:cross": "npx playwright test tests/**/cross-* --project=chromium-cross",
+    "test:comm": "npx playwright test --project=chromium-staff --project=chromium-patient --project=chromium-caregiver --project=chromium-cross",
+    "test:comm:regression": "npx playwright test tests/communication-portal/ --project=chromium-cross",
+    "test:comm:inbox": "npx playwright test tests/communication-portal/cross-staff-patient-inbox.spec.js --project=chromium-cross",
+    "test:comm:shared-inbox": "npx playwright test tests/communication-portal/cross-shared-inbox-regression.spec.js --project=chromium-cross",
+    "test:comm:groups": "npx playwright test tests/communication-portal/cross-groups-regression.spec.js --project=chromium-cross",
+    "test:comm:cross-module": "npx playwright test tests/communication-portal/cross-module-reflection.spec.js --project=chromium-cross",
     "test:login": "npx playwright test tests/**/login-* --project=chromium-login",
     "test:e2e": "npx playwright test tests/e2e/",
     "test:api": "npx playwright test tests/api/",
@@ -23,9 +33,15 @@
     "test:webkit": "npx playwright test --project=webkit",
     "report": "npx playwright show-report",
     "codegen": "npx playwright codegen",
+    "codegen:provider": "npx playwright codegen https://provider.qa.joiviva.org",
+    "codegen:patient": "npx playwright codegen https://patient.qa.joiviva.org",
     "explore": "node explorer/site-explorer.js",
     "explore:quick": "node explorer/site-explorer.js --max-depth 1 --max-pages 10",
-    "explore:deep": "node explorer/site-explorer.js --max-depth 5 --max-pages 100"
+    "explore:deep": "node explorer/site-explorer.js --max-depth 5 --max-pages 100",
+    "lint": "eslint . --ext .js,.ts",
+    "lint:fix": "eslint . --ext .js,.ts --fix",
+    "format": "prettier --write \"**/*.{js,ts,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,ts,json,md}\""
   },
   "dependencies": {
     "@faker-js/faker": "^9.0.0",
@@ -33,9 +49,13 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-playwright": "^1.8.3",
     "mupdf": "^1.27.0",
     "ortoni-report": "^4.0.7",
     "pdf-parse": "^2.4.5",
-    "pdfjs-dist": "^5.5.207"
+    "pdfjs-dist": "^5.5.207",
+    "prettier": "^3.3.0"
   }
 }
