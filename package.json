@@ -24,6 +24,8 @@
     "test:comm:shared-inbox": "npx playwright test tests/communication-portal/cross-shared-inbox-regression.spec.js --project=chromium-cross",
     "test:comm:groups": "npx playwright test tests/communication-portal/cross-groups-regression.spec.js --project=chromium-cross",
     "test:comm:cross-module": "npx playwright test tests/communication-portal/cross-module-reflection.spec.js --project=chromium-cross",
+    "test:sched": "npx playwright test tests/scheduling/ --project=chromium-cross",
+    "test:sched:headed": "npx playwright test tests/scheduling/ --project=chromium-cross --headed",
     "test:login": "npx playwright test tests/**/login-* --project=chromium-login",
     "test:e2e": "npx playwright test tests/e2e/",
     "test:api": "npx playwright test tests/api/",
